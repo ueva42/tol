@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temple of Logic – Login</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="dark">
+  <div class="card center">
+    <h1>Temple of Logic</h1>
+    <h2>Login</h2>
+    <% if (err) { %><div class="alert"><%= err %></div><% } %>
+    <form method="post" action="/login">
+      <label>Benutzername</label>
+      <input name="username" required>
+      <label>Passwort</label>
+      <input type="password" name="password" required>
+      <button type="submit">Anmelden</button>
+    </form>
+  </div>
+</body>
+</html>

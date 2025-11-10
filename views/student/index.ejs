@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temple of Logic – Student</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="dark">
+<header class="bar">
+  <strong>Temple of Logic</strong>
+  <form method="post" action="/logout" style="margin-left:auto"><button>Logout</button></form>
+</header>
+
+<main class="container">
+  <section class="profile card">
+    <div class="row">
+      <img src="<%= ch?.image_url || '/public/avatar.png' %>" class="avatar">
+      <div>
+        <div>Charakter: <strong><%= ch?.name || 'wird zugewiesen' %></strong></div>
+        <div>XP: <strong><%= state.xp %></strong></div>
+        <div>Level: <strong><%= level %></strong></div>
+        <div class="progress"><div style="width:<%= Math.min(100, Math.round(100*progressVal/Math.max(1,progressMax))) %>%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Missionen</h2>
+    <div class="carousel">
+      <% missions.forEach(m=> { %>
+        <div class="card">
+          <img src="<%= m.image_url || '/public/placeholder.png' %>">
+          <div><strong><%= m.title %></strong> • <%= m.xp %> XP</div>
+          <% if (m.allow_upload) { %>
+            <form method="post" action="/student/upload" enctype="multipart/form-data">
+              <input type="hidden" name="mission_id" value="<%= m.id %>">
+              <input type="file" name="image" required>
+              <button>Bild hochladen</button>
+            </form>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Bonuskarten</h2>
+    <div class="carousel">
+      <% bonus.forEach(b=> { %>
+        <div class="card small">
+          <img src="<%= b.image_url || '/public/placeholder.png' %>">
+          <div><strong><%= b.title %></strong> (Kosten: <%= b.xp_cost %> XP)</div>
+          <% if (state.xp >= b.xp_cost) { %>
+            <div class="tag">Einlösbar</div>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Meine Uploads</h2>
+    <div class="carousel">
+      <% uploads.forEach(u=> { %>
+        <div class="card small">
+          <img src="<%= u.url %>">
+          <div><%= new Date(u.created_at).toLocaleString() %></div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temple of Logic – Admin</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="dark">
+<header class="bar"><strong>Temple of Logic – Admin</strong>
+  <form method="post" action="/logout" style="margin-left:auto"><button>Logout</button></form>
+</header>
+<main class="grid">
+<section>
+  <h2>Klasse</h2>
+  <form method="post" action="/admin/class/create">
+    <input name="name" placeholder="Neue Klasse">
+    <button>Anlegen</button>
+  </form>
+  <ul>
+    <% classes.forEach(c=> { %>
+      <li>
+        <%= c.name %> <%= c.active ? ' (aktiv)' : '' %>
+        <% if (!c.active) { %>
+          <form method="post" action="/admin/class/activate" style="display:inline">
+            <input type="hidden" name="id" value="<%= c.id %>">
+            <button>Aktivieren</button>
+          </form>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+
+<section>
+  <h2>Schüler:innen</h2>
+  <form method="post" action="/admin/student/create">
+    <input name="fullname" placeholder="Vor- und Nachname">
+    <button>Anlegen (Passwort 'start123')</button>
+  </form>
+  <table>
+    <tr><th>ID</th><th>Username</th><th>XP</th></tr>
+    <% students.forEach(s=> { %>
+      <tr><td><%= s.id %></td><td><%= s.username %></td><td><%= s.xp %></td></tr>
+    <% }) %>
+  </table>
+</section>
+
+<section>
+  <h2>XP-Vergabe</h2>
+  <form method="post" action="/admin/xp/add">
+    <label>Ziel:</label>
+    <input name="target" placeholder="all oder 1,2,3">
+    <label>XP:</label>
+    <input name="amount" type="number" value="0">
+    <label>Mission:</label>
+    <select name="mission_id">
+      <option value="">–</option>
+      <% missions.forEach(m=>{ %>
+        <option value="<%= m.id %>"><%= m.title %> (+<%= m.xp %> XP)</option>
+      <% }) %>
+    </select>
+    <button>Vergeben</button>
+  </form>
+</section>
+
+<section>
+  <h2>Missionen</h2>
+  <form method="post" action="/admin/mission/create" enctype="multipart/form-data">
+    <input name="title" placeholder="Titel" required>
+    <input name="xp" type="number" placeholder="XP" required>
+    <label><input type="checkbox" name="allow_upload"> Upload erlauben</label>
+    <input type="file" name="image">
+    <button>Anlegen</button>
+  </form>
+  <div class="cards">
+    <% missions.forEach(m=> { %>
+      <div class="card">
+        <img src="<%= m.image_url || '/public/placeholder.png' %>" alt="" />
+        <div><strong><%= m.title %></strong> – <%= m.xp %> XP <%= m.allow_upload ? '📷' : '' %></div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section>
+  <h2>Bonuskarten</h2>
+  <form method="post" action="/admin/bonus/create" enctype="multipart/form-data">
+    <input name="title" placeholder="Titel" required>
+    <input name="xp_cost" type="number" placeholder="XP-Kosten" required>
+    <input type="file" name="image">
+    <button>Anlegen</button>
+  </form>
+  <div class="cards">
+    <% bonus.forEach(b=> { %>
+      <div class="card">
+        <img src="<%= b.image_url || '/public/placeholder.png' %>">
+        <div><strong><%= b.title %></strong> – kostet <%= b.xp_cost %> XP</div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section>
+  <h2>Charaktere</h2>
+  <form method="post" action="/admin/character/create" enctype="multipart/form-data">
+    <input name="name" placeholder="Name" required>
+    <input type="file" name="image">
+    <button>Anlegen</button>
+  </form>
+  <div class="cards">
+    <% chars.forEach(c=> { %>
+      <div class="card">
+        <img src="<%= c.image_url || '/public/placeholder.png' %>">
+        <div><strong><%= c.name %></strong></div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section>
+  <h2>Level</h2>
+  <form method="post" action="/admin/level/create">
+    <input name="level" type="number" placeholder="Level">
+    <input name="xp_threshold" type="number" placeholder="XP-Schwelle">
+    <button>Anlegen</button>
+  </form>
+  <ul>
+    <% levels.forEach(l=> { %>
+      <li>Level <%= l.level %> ab <%= l.xp_threshold %> XP</li>
+    <% }) %>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
