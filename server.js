@@ -174,8 +174,8 @@ app.get('/student', ensure(), async (req,res)=>{
     const items = [];
     const TRAITS = ['mutig','klug','schnell','gelassen','neugierig','ehrgeizig','kreativ','teamfähig','hilfsbereit','zäh','listig','aufmerksam','beständig','forsch','vorsichtig','freundlich','ruhig','leidenschaftlich','tapfer','witzig'];
     const ITEMS = ['Kompass','Fackel','Zauberbuch','Amulett','Seil','Schlüssel','Trank','Pergament','Feder','Kristall','Dolch','Schild','Stiefel','Mantel','Ring','Beutel','Hammer','Flöte','Karte','Pfeife'];
-    while (traits.length<3):
-        pass
+    while (traits.length<3){}
+    
   {
     const TRAITS = ['mutig','klug','schnell','gelassen','neugierig','ehrgeizig','kreativ','teamfähig','hilfsbereit','zäh','listig','aufmerksam','beständig','forsch','vorsichtig','freundlich','ruhig','leidenschaftlich','tapfer','witzig'];
     const ITEMS = ['Kompass','Fackel','Zauberbuch','Amulett','Seil','Schlüssel','Trank','Pergament','Feder','Kristall','Dolch','Schild','Stiefel','Mantel','Ring','Beutel','Hammer','Flöte','Karte','Pfeife'];
