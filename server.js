@@ -218,4 +218,6 @@ app.post('/student/upload', ensure(), upload.single('image'), async (req,res)=>{
 // --- Home redirect
 app.get('/', (req,res)=> res.redirect('/login'));
 
-app.listen(PORT, ()=> console.log('Temple of Logic listening on', PORT));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`tol listening on port ${PORT}`));
+
